@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DiagnoX – Detect Fleet Breakdowns Early</title>
+    <link rel="icon" type="image/png" href="pictures/work/DiagnoX-Favicon%20-%20Copy.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #0d0d0d;
+            overflow-x: hidden;
+            min-width: 320px;
+        }
+
+        img {
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .inter-<uniquifier> {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: <weight>;
+    font-style: normal;
+}
+
+.sora-<uniquifier> {
+    font-family: "Sora", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: <weight>;
+    font-style: normal;
+}
+
+        /* ─────────────────────────────────────
+       NAVBAR  (sticky, glass, 1440px wide)
+    ───────────────────────────────────── */
+        .navbar-outer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 14px 80px;
+            pointer-events: none;
+        }
+
+        .navbar {
+            pointer-events: auto;
+            width: 1280px;
+            max-width: 100%;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.20);
+            border: 0.2px solid #0d0d0d;
+            border-radius: 8px;
+            box-shadow: 0.5px 1px 2px rgba(0, 0, 0, 0.25);
+            padding: 4px 20px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            transition: background 0.3s;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-logo {
+            width: 161px;
+            height: 91px;
+            margin-top:4px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .nav-logo img {
+            width: 161px;
+            height: 91px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            width: 113px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0d0d0d;
+            letter-spacing: -0.48px;
+            line-height: 20px;
+            border-radius: 8px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0055FF;
+            background: transparent;
+        }
+
+        .nav-btn {
+             display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 188px;
+      height: 40px;
+      border: 1px solid #0d0d0d;
+      border-radius: 54px;
+      color: #0d0d0d;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: transparent;
+      padding: 0 12px;
+       font-family: Inter;
+font-weight: 600;
+font-style: Semi Bold;
+font-size: 16px;
+leading-trim: NONE;
+line-height: 20px;
+letter-spacing: -3%;
+vertical-align: middle;
+        }
+
+        .nav-btn .arrow-circle {
+            width: 0;
+            height: 32px;
+            background-color: #0d0d0d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            opacity: 0;
+        }
+
+        .nav-btn .arrow-circle svg {
+            width: 14px;
+            height: 14px;
+            stroke: #fff;
+        }
+
+         .nav-btn:hover {
+      background: linear-gradient(-72.8deg, #00255d 0.57%, #006bd5 14.31%, #000d57 95.49%);
+      border-color: transparent;
+      color: #fff !important;
+      gap: 0px;
+      padding:0px;
+    }
+
+    .nav-btn:hover .arrow-circle {
+      width: 28px;
+      height: 28px;
+      opacity: 1;
+      background-color: #fff;
+      margin-left: 8px;
+      margin-right: -10px;
+    }
+
+        .nav-btn:hover .arrow-circle svg {
+            stroke: #000;
+        }
+
+        /* Standardized CTA Pill (Figma Design) */
+        .cta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            padding: 6px 8px 6px 16px;
+            border-radius: 54px;
+            background: linear-gradient(-72.8deg, #00255d 0.57%, #006bd5 14.31%, #000d57 95.49%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff !important;
+            letter-spacing: -0.48px;
+            line-height: 20px;
+            transition: opacity 0.2s, transform 0.2s;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .cta-pill:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .cta-pill .arrow-circle {
+            width: 32px;
+            height: 32px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-pill svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ─────────────────────────────────────
+       HERO  (824px tall, blurred bg)
+    ───────────────────────────────────── */
+        .hero {
+            width: 100%;
+            min-height: 824px;
+            height: 824px;
+            position: relative;
+            overflow: hidden;
+            display: block;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('pictures/work/lap%20hero.png') center bottom / cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(173.4deg, rgba(3, 61, 150, 0.55) 7.92%, rgba(3, 61, 150, 0.12) 60%);
+        }
+
+        .hero-content {
+            position: absolute;
+            z-index: 2;
+            top: 162px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 926px;
+            max-width: calc(100vw - 48px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            font-size: 64px;
+            line-height: 68px;
+            letter-spacing: -3.84px;
+            color: #fff;
+            width: 100%;
+        }
+
+        .hero-sub {
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 22px;
+            letter-spacing: -0.54px;
+            color: #f2f2f2;
+            max-width: 639px;
+            margin-top: 0;
+        }
+
+        .hero-cta {
+            /* Now handled by .cta-pill in style.css */
+        }
+
+        .hero-alert-card {
+            position: absolute;
+            left: calc(50% + 91px);
+            /* 814 - 723 = 91px right of center in 1446px frame */
+            top: 666px;
+            z-index: 3;
+            background: rgba(195, 195, 195, 0.30);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 8px;
+            padding: 12px 24px;
+            width: 352px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        .alert-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-row img {
+            width: 25px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .alert-row span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #272727;
+            letter-spacing: -0.8px;
+            line-height: 24px;
+        }
+
+        .hero-alert-card p {
+            font-size: 16px;
+            color: #272727;
+            line-height: 20px;
+            letter-spacing: -0.48px;
+            white-space: nowrap;
+        }
+
+        /* ─────────────────────────────────────
+       SOLUTIONS  (926px tall)
+    ───────────────────────────────────── */
+        .solutions {
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 64px;
+            padding: 120px 80px 80px;
+        }
+
+        .section-heading {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 945px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 54px;
+            line-height: 60px;
+            letter-spacing: -3.24px;
+            color: #0d0d0d;
+        }
+
+        .grad-text {
+            background: linear-gradient(-62.1deg, #00255d 0.57%, #006bd5 14.31%, #000d57 95.49%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .section-heading p {
+            font-size: 16px;
+            color: #272727;
+            line-height: 20px;
+            letter-spacing: -0.48px;
+        }
+
+        .sol-cards {
+            display: flex;
+            gap: 72px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .sol-card {
+            background: #f2f2f2;
+            border: 0.2px solid #000;
+            border-radius: 8px;
+            padding: 36px 24px;
+            width: 516px;
+            height: 582px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+        }
+
+        .sol-card-img {
+            flex: 1;
+            border: 1px solid #000;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            min-height: 0;
+        }
+
+        .sol-card-img img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .sol-card:hover .sol-card-img img {
+            transform: scale(1.1);
+        }
+
+        .sol-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            padding-top: 10px;
+        }
+
+        .sol-card-body h3 {
+            font-weight: 600;
+            font-size: 32px;
+            line-height: 36px;
+            letter-spacing: -1.28px;
+            text-align: center;
+            width: 100%;
+            color: #0d0d0d;
+        }
+
+        .sol-card-body p {
+            font-size: 16px;
+            color: #757575;
+            line-height: 20px;
+            letter-spacing: -0.48px;
+            text-align: justify;
+            width: 100%;
+        }
+
+        .sol-btn {
+            border: 1px solid #000;
+            border-radius: 54px;
+            padding: 10px 28px 10px 36px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+            transition: background 0.2s, color 0.2s;
+            color: #0d0d0d;
+        }
+
+        .sol-btn:hover {
+            background: #0d0d0d;
+        }
+
+        .sol-btn:hover .sol-btn-lbl {
+            color: #fff;
+        }
+
+
+
+        .sol-btn-lbl {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0d0d0d;
+            letter-spacing: -0.48px;
+            line-height: 20px;
+            white-space: nowrap;
+        }
+
+        .sol-btn-arrow {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .sol-btn:hover .sol-btn-arrow {
+            transform: translate(2px, -2px);
+        }
+
+        .sol-btn:hover .sol-btn-arrow path {
+            stroke: #fff;
+        }
+
+        /* ─────────────────────────────────────
+       HOW IT WORKS  (1579px tall)
+    ───────────────────────────────────── */
+        .hiw {
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 120px;
+            padding: 64px 80px 100px;
+            position: inline block;
+            padding-bottom:0px
+        }
+
+        .hiw-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            align-items: center;
+            width: 1152px;
+            max-width: 100%;
+        }
+
+        .hiw-head {
+            text-align: center;
+            max-width: 1002px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .hiw-head h2 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 52px;
+            letter-spacing: -1.92px;
+            color: #0d0d0d;
+        }
+
+        .hiw-head .sub1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #272727;
+            letter-spacing: -0.8px;
+            line-height: 24px;
+        }
+
+        .hiw-head .sub2 {
+            font-size: 16px;
+            color: #757575;
+            line-height: 20px;
+            letter-spacing: -0.48px;
+        }
+
+        .hiw-steps {
+            display: flex;
+            gap: 96px;
+            align-items: flex-start;
+            width: 1152px;
+            max-width: 100%;
+            margin: 64px auto 0;
+            justify-content: space-between;
+            margin-top:0px;
+        }
+
+        .hiw-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            width: 320px;
+            height: 353px;
+            box-sizing: border-box;
+        }
+
+        .hiw-step img {
+            height: 280px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .hiw-step:hover img {
+            transform: scale(1.1);
+        }
+
+        .hiw-step-txt {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hiw-step-txt h3 {
+            width: 320px;
+height: 28px;
+angle: 0 deg;
+opacity: 1;
+
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.96px;
+            line-height: 28px;
+            color: #0d0d0d;
+        }
+
+        .hiw-step-txt p {
+            padding-top :12px;
+            width: 320px;
+height: 60px;
+angle: 0 deg;
+opacity: 1;
+top: 40px;
+
+            font-size: 16px;
+            color: #757575;
+            line-height: 22px;
+            letter-spacing: -0.48px;
+            text-align: left;
+            justify-content: left;
+        }
+
+        /* trust capsule */
+        .trust-capsule {
+            background: #0d0d0d;
+            border-radius: 60px;
+            padding: 12px 32px;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;    
+            positon: inline block;
+            margin-top:84px;
+            margin-bottom:0px;
+        }
+
+        .trust-capsule p {
+            font-size: 18px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: -0.54px;
+            line-height: 22px;
+            text-align: center;
+            width: 758;
+            height: 22px;
+            angle: 0 deg;
+            opacity: 1;
+
+            font-family: 'Inter', sans-serif;
+            font-family: Inter;
+         font-weight: 500;
+font-style: Medium;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 22px;
+letter-spacing: -3%;
+text-align: center;
+
+        }
+
+        /* operational impact */
+        .oi-wrap {
+            width: 1080px;
+            max-width: calc(100% - 160px);
+            height: 580px;
+             positon: inline block;
+            margin-top:0px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);    
+            
+        }
+
+        .oi-wrap img.oi-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .oi-wrap:hover img.oi-bg {
+            transform: scale(1.1);
+        }
+
+        .oi-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 100%);
+        }
+
+        .oi-title {
+            position: absolute;
+            top: 29px;
+            right: 37px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 36px;
+            line-height: 40px;
+            letter-spacing: -1.44px;
+            color: #0d0d0d;
+            text-align: right;
+        }
+
+        .oi-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            padding: 0 40px;
+            font-size: 16px;
+            color: #f2f2f2;
+            line-height: 20px;
+            letter-spacing: -0.48px;
+        }
+
+        /* ─────────────────────────────────────
+       INDUSTRIES  (400px total)
+    ───────────────────────────────────── */
+        .industries {
+            background: #fff;
+            padding-top: 120px;
+        }
+
+        .who-for {
+            background: #f2f2f2;
+            border: 1px solid #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            height: 280px;
+            padding: 48px 372px;
+        }
+
+        .who-for h2 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 54px;
+            line-height: 60px;
+            letter-spacing: -3.24px;
+            /* -6% of 54px */
+            text-align: center;
+            max-width: 699px;
+            margin: 0 auto;
+            background: linear-gradient(-68.6deg, #00255d 0.57%, #006bd5 14.31%, #000d57 95.49%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #0d0d0d;
+            border-radius: 54px;
+            padding: 10px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0d0d0d;
+            letter-spacing: -0.48px;
+            line-height: 20px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .pill-btn:hover {
+            background: #0d0d0d;
+            color: #fff;
+        }
+
+        .pill-btn:hover img {
+            filter: invert(1);
+        }
+
+        .pill-btn img {
+            width: 14px;
+            height: 14px;
+            transform: rotate(90deg);
+            flex-shrink: 0;
+        }
+
+        /* ─────────────────────────────────────
+       BLOGS  (664px tall)
+    ───────────────────────────────────── */
+        .blogs {
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 72px 40px 24px;
+            cursor: pointer;
+        }
+
+        .blogs h2 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 52px;
+            letter-spacing: -1.92px;
+            color: #000;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .blog-row {
+            display: flex;
+            gap: 84px;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            cursor: pointer;
+        }
+
+        .blog-card {
+            background: #fff;
+            border: 1px solid #0d0d0d;
+            border-radius: 16px;
+            overflow: hidden;
+            width: 296px;
+            height: 384px;
+            position: relative;
+            flex-shrink: 0;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+            transition: transform 1.5s, box-shadow 1.5s;
+            cursor: pointer;
+        }
+        
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 2px 8px 24px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+        }
+
+        .blog-card img.bimg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+            cursor: pointer;
+        }
+
+        .blog-card:hover img.bimg {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .blog-card img.btag,
+        .blog-card svg.btag {
+            position: absolute;
+            top: 7px;
+            right: 7.2px;
+            width: 39.8px;
+            height: 39.8px;
+            z-index: 2;
+            cursor: pointer;
+        }
+      
+
+        .blog-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            background: rgba(13, 13, 13, 0.5);
+            padding: 20px 24px;
+            cursor: pointer;
+        }
+
+        .blog-caption p {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f2f2f2;
+            line-height: 20px;
+            letter-spacing: -0.48px;
+            cursor: pointer;
+        }
+
+        /* ─────────────────────────────────────
+       TRUST CTA  (256px)
+    ───────────────────────────────────── */
+        .trust-cta {
+            background: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            padding: 64px 80px 48px;
+            text-align: center;
+        }
+
+        .trust-cta p {
+            font-size: 32px;
+            font-weight: 700;
+            color: #f2f2f2;
+            line-height: 36px;
+            letter-spacing: -1.28px;
+            max-width: 1024px;
+        }
+
+        .trust-cta a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 188px;
+            height: 40px;
+            border: 1px solid #f2f2f2;
+            border-radius: 54px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #f2f2f2;
+            letter-spacing: -0.48px;
+            line-height: 1;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: transparent;
+            padding: 0;
+        }
+
+        .trust-cta a .arrow-circle {
+            width: 0;
+            height: 32px;
+            background-color: #f2f2f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            margin-left: 0;
+        }
+
+        .trust-cta a .arrow-circle svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .trust-cta a:hover {
+            background: linear-gradient(-72.8deg, #00255d 0.57%, #006bd5 14.31%, #000d57 95.49%);
+            border-color: transparent;
+            color: #fff !important;
+            gap: 12px;
+        }
+
+        .trust-cta a:hover .arrow-circle {
+            width: 32px;
+            opacity: 1;
+            background-color: #fff;
+            margin-left: 0;
+        }
+
+        /* ─────────────────────────────────────
+       FAQ  (668px)
+    ───────────────────────────────────── */
+        .faq {
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 48px;
+            padding: 100px 180px 120px;
+        }
+
+        .faq h2 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 36px;
+            line-height: 40px;
+            letter-spacing: -1.44px;
+            text-align: center;
+            color: #0d0d0d;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 1080px;
+        }
+
+        .faq-item {
+            background: rgba(242, 242, 242, 1);
+            box-shadow: 1px 2px 4px 0px rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .faq-q {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 16px 32px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-q .fqicon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .faq-q-txt {
+            flex: 1;
+            font-size: 20px;
+            font-weight: 600;
+            color: #0d0d0d;
+            line-height: 24px;
+            letter-spacing: -0.8px;
+        }
+
+        .faq-chevron {
+            width: 35px;
+            height: 27px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.32s ease, padding 0.32s;
+            padding: 0 32px 0 80px;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 32px 20px 80px;
+        }
+
+        .faq-answer p {
+            font-size: 16px;
+            color: #757575;
+            line-height: 20px;
+            letter-spacing: -0.48px;
+        }
+
+
+
+        /* ─────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────── */
+        @media (max-width: 1300px) {
+            .hero-alert-card {
+                display: none;
+            }
+
+            .sol-cards {
+                gap: 40px;
+            }
+
+            .sol-card {
+                width: 460px;
+            }
+
+            .hiw-wrap {
+                width: 100%;
+            }
+
+            .oi-wrap {
+                width: calc(100% - 80px);
+            }
+
+            .blog-row {
+                gap: 40px;
+            }
+
+
+        }
+
+        @media (max-width: 1024px) {
+            .sol-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .sol-card {
+                width: 100%;
+                max-width: 516px;
+                height: auto;
+                min-height: 500px;
+            }
+
+            .hiw-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 56px;
+            }
+
+            .hiw-step {
+                max-width: 480px;
+            }
+
+            .faq {
+                padding: 80px 40px 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-outer {
+                padding: 10px 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                height: 600px;
+                min-height: 600px;
+            }
+
+            .hero-title {
+                font-size: 38px;
+                line-height: 44px;
+                letter-spacing: -2px;
+            }
+
+            .hero-sub {
+                font-size: 16px;
+            }
+
+            .hero-content {
+                top: 90px;
+                width: calc(100vw - 40px);
+            }
+
+            .solutions {
+                padding: 80px 24px 60px;
+            }
+
+            .hiw {
+                padding: 80px 24px 60px;
+                gap: 60px;
+            }
+
+            .hiw-head h2 {
+                font-size: 36px;
+                line-height: 42px;
+            }
+
+            .industries {
+                padding-top: 80px;
+            }
+
+            .who-for {
+                padding: 48px 24px;
+            }
+
+            .who-for h2 {
+                font-size: 38px;
+                line-height: 46px;
+            }
+
+            .blogs {
+                padding: 60px 20px 24px;
+            }
+
+            .blog-row {
+                flex-direction: column;
+                gap: 32px;
+                padding: 40px 0;
+            }
+
+            .trust-cta {
+                padding: 48px 24px;
+            }
+
+            .trust-cta p {
+                font-size: 24px;
+                line-height: 30px;
+            }
+
+            .faq {
+                padding: 60px 20px 80px;
+            }
+
+            .footer {
+                padding: 48px 24px;
+            }
+
+            .footer-cols {
+                flex-direction: column;
+            }
+
+            .oi-wrap {
+                width: calc(100% - 40px);
+                height: auto;
+                min-height: 300px;
+            }
+
+            .oi-title {
+                font-size: 22px;
+                line-height: 28px;
+            }
+        }
+
+        /* scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+    <nav class="navbar-outer" aria-label="Primary navigation">
+        <div class="navbar" id="mainNav">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="pictures/work/Light%20Logo%20DiagnoX.png" alt="DiagnoX" />
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="solutions.html">Solutions</a>
+                <a href="industries.html">Industries</a>
+                <a href="blog1.html">Resources</a>
+                <a href="company.html">Company</a>
+            </div>
+            <a href="#contact" class="nav-btn">
+                <span>Get Early Access</span>
+                <span class="arrow-circle">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);">
+                        <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+    <section class="hero" aria-label="Hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">Detect Fleet Breakdowns Early. Keep Operations Running.</h1>
+            <p class="hero-sub">A connected fleet device and real-time intelligence platform delivering continuous
+                mechanical visibility and proactive operational control.</p>
+            <a href="#contact" class="cta-pill hero-cta">
+                <span>Get Early Access</span>
+                <span class="arrow-circle">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);">
+                        <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </a>
+        </div>
+
+        <div class="hero-alert-card">
+            <div class="alert-row">
+                <svg width="25" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="flex-shrink: 0;">
+                    <path d="M12 2L1 21H23L12 2Z" fill="#D32F2F" />
+                    <rect x="11" y="8" width="2" height="6" fill="white" />
+                    <circle cx="12" cy="17" r="1.5" fill="white" />
+                </svg>
+                <span>DPF Clogging Detected</span>
+            </div>
+            <p>Backpressure rising over the last 280 km.<br />Regeneration recommended with 24 hours.</p>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     SOLUTIONS
+══════════════════════════════════════ -->
+    <section class="solutions reveal" id="solutions">
+        <div class="section-heading">
+            <h2>
+                <span class="grad-text">Predict Breakdowns.</span><br />
+                Gain Complete Fleet Visibility.
+            </h2>
+            <p>DiagnoX combines predictive vehicle intelligence with real-time fleet visibility to prevent failures
+                before they disrupt operations.</p>
+        </div>
+
+        <script src="solution-cards.js"></script>
+        <solution-cards></solution-cards>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════ -->
+    <section class="hiw" id="how-it-works">
+        <div class="hiw-wrap reveal">
+            <div class="hiw-head">
+                <h2>Powered by real-time ECU signals from the vehicle's core systems.</h2>
+                <p class="sub1">Here's how DiagnoX works.</p>
+                <p class="sub2">From raw vehicle signals to actionable fleet intelligence in three steps.</p>
+            </div>
+
+            <div class="hiw-steps">
+                <div class="hiw-step reveal">
+                    <img src="pictures/work/s1%20-%20Copy.png" alt="Step 1 – Connect device" />
+                    <div class="hiw-step-txt">
+                        <h3>Connect the DiagnoX Device</h3>
+                        <p>A plug-and-play fleet device connects directly to the vehicle's ECU to capture real-time
+                            operational signals.</p>
+                    </div>
+                </div>
+                <div class="hiw-step reveal">
+                    <img src="pictures/work/s2%20-%20Copy.png" alt="Step 2 – Analyze signals" />
+                    <div class="hiw-step-txt">
+                        <h3>Analyze Vehicle Signals</h3>
+                        <p>ECU data is securely transmitted to the cloud where signal patterns are analyzed to detect
+                            early mechanical risks.</p>
+                    </div>
+                </div>
+                <div class="hiw-step reveal">
+                    <img src="pictures/work/s3%20-%20Copy.png" alt="Step 3 – Receive alerts" />
+                    <div class="hiw-step-txt">
+                        <h3>Receive Predictive Alerts</h3>
+                        <p>Operations teams receive actionable alerts and insights, enabling maintenance before failures
+                            disrupt operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust capsule -->
+        <div class="trust-capsule reveal">
+            <p>Works across multi-OEM fleets and continuously monitors critical vehicle systems in real time.</p>
+        </div>
+
+        <!-- Operational Impact -->
+        <div class="oi-wrap reveal">
+            <img class="oi-bg" src="pictures/work/OI%20-%20Copy.png" alt="Operational Impact" />
+            <div class="oi-gradient"></div>
+            <div class="oi-title">
+                Reduce Vehicle Immobilisation.<br />
+                Gain Full Transparency Over<br />Workshop Repairs.
+            </div>
+            <p class="oi-caption">DiagnoX detects developing faults early so maintenance can be planned before vehicles
+                are immobilised on the road. Diagnostic insights help teams understand issues before sending trucks to
+                workshops.</p>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     INDUSTRIES
+══════════════════════════════════════ -->
+    <section class="industries reveal" id="industries">
+        <div class="who-for">
+            <h2>Built for Fleets That Can't Afford Downtime</h2>
+            <a href="industries.html" class="pill-btn">
+                View Supported Industries
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="transition: transform 0.2s;">
+                    <path d="M1.5 7H12.5M12.5 7L8 2.5M12.5 7L8 11.5" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     BLOGS
+══════════════════════════════════════ -->
+    <section class="blogs reveal" id="blogs">
+        <h2>Fleet Intelligence Insights</h2>
+        <div class="blog-row">
+            <a href="blog1.html" style="text-decoration: none; cursor: pointer;">
+                <div class="blog-card">
+                    <img class="bimg" src="insights1.png" alt="Blog 1" />
+                    <svg class="btag" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="20" fill="#0D0D0D" />
+                        <path d="M14 26L26 14M26 14H16M26 14V24" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <div class="blog-caption">
+                        <p>BS6 Vehicles Are Sensor Driven and Maintenance Cannot Be Reactive</p>
+                    </div>
+                </div>
+            </a>
+            <a href="blog2.html" style="text-decoration: none; cursor: pointer;">
+                <div class="blog-card">
+                    <img class="bimg" src="insights2.png" alt="India's Climate" />
+                    <svg class="btag" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="20" fill="#0D0D0D" />
+                        <path d="M14 26L26 14M26 14H16M26 14V24" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <div class="blog-caption">
+                        <p>India's Climate and Roads Demand Health-Based Fleet Maintenance</p>
+                    </div>
+                </div>
+            </a>
+            <a href="blog3.html" style="text-decoration: none; cursor: pointer;">
+                <div class="blog-card">
+                    <img class="bimg" src="insights3.png" alt="Mechanic Diagnosing" />
+                    <svg class="btag" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="20" fill="#0D0D0D" />
+                        <path d="M14 26L26 14M26 14H16M26 14V24" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <div class="blog-caption">
+                        <p>Geofencing and Smart Alerts Bring Real Control to Fleet Operations</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    
+
+    <!-- ══════════════════════════════════════
+     TRUST CTA
+══════════════════════════════════════ -->
+    <section class="trust-cta reveal">
+        <p>A unified platform for predictive vehicle health and fleet operations built for Indian fleets and compatible
+            across OEMs.</p>
+        <a href="#contact">
+            <span>Get Early Access</span>
+            <span class="arrow-circle">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);">
+                    <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </span>
+        </a>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     FAQ
+══════════════════════════════════════ -->
+    <section class="faq reveal" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <svg class="fqicon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="7" stroke="#00357A" stroke-width="3.5" />
+                    </svg>
+                    <span class="faq-q-txt">How difficult is it to install the DiagnoX device?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>Installation is simple and plug-and-play. The device connects directly to the vehicle's OBD/ECU
+                        port and is ready to use within minutes — no specialist technician needed.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <svg class="fqicon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="7" stroke="#00357A" stroke-width="3.5" />
+                    </svg>
+                    <span class="faq-q-txt">Do I need to replace my existing fleet tracking system?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>No. DiagnoX is designed to complement your existing fleet management or GPS tracking tools. It
+                        adds a predictive intelligence layer without disrupting current operations.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <svg class="fqicon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="7" stroke="#00357A" stroke-width="3.5" />
+                    </svg>
+                    <span class="faq-q-txt">Is vehicle data secure?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes. All data transmitted from the device is encrypted end-to-end. We comply with
+                        industry-standard security protocols and ensure no raw ECU data is stored beyond what is needed
+                        for diagnostics.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <svg class="fqicon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="7" stroke="#00357A" stroke-width="3.5" />
+                    </svg>
+                    <span class="faq-q-txt">Will drivers need special training?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>No driver training is required. The device operates passively in the background. Only fleet
+                        managers and operations teams interact with the DiagnoX dashboard to review alerts and insights.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <svg class="fqicon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="7" stroke="#00357A" stroke-width="3.5" />
+                    </svg>
+                    <span class="faq-q-txt">Can DiagnoX work with mixed fleets?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely. DiagnoX is built for multi-OEM environments. Whether your fleet runs Tata, Ashok
+                        Leyland, Mahindra, BharatBenz, or other makes, the device reads standard ECU protocols across
+                        brands.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     FOOTER COMPONENT
+══════════════════════════════════════ -->
+    <diagnox-footer></diagnox-footer>
+    <script src="footer-component.js"></script>
+
+
+    <script>
+        /* ── Navbar scroll ── */
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        /* ── FAQ accordion ── */
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        /* ── Scroll reveal ── */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* ── Form submit ── */
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article | BS6 Vehicles and Maintenance | DiagnoX</title>
+  <link rel="icon" href="pictures/work/DiagnoX-Favicon - Copy.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="header-nav">
+    <pad>
+      <nav>
+        <a href="index.html"><img src="pictures/work/Light Logo DiagnoX.png" alt="Logo" width="160"></a>
+        <div class="nav-links">
+          <l1><a href="solutions.html">Solutions</a></l1>
+          <l2><a href="industries.html">Industries</a></l2>
+          <l3><a href="blog1.html">Resources</a></l3>
+          <l4><a href="company.html">Company</a></l4>
+        </div>
+        <a href="index.html#contact" class="nav-btn">
+          <span>Get Early Access</span>
+          <span class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);">
+                <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
+      </nav>
+    </pad>
+  </header>
+
+  <!-- ARTICLE HERO -->
+  <article class="blog-article-wrap">
+    <div class="container">
+      <div class="article-header reveal active" style="margin-top: 180px; text-align:center;">
+        <span class="category-tag" style="background:var(--accent); color:#fff; padding:6px 16px; border-radius:100px; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:1px;">Technology</span>
+        <h1 style="font-size: 56px; margin: 24px auto; max-width: 900px; line-height: 1.1;">BS6 Vehicles Are Sensor Driven and Maintenance Cannot Be Reactive</h1>
+        <p style="color:#666; font-size:18px; margin-bottom: 60px;">By DiagnoX Engineering Team • March 15, 2026</p>
+        
+        <div class="article-hero-img reveal active" style="height: 600px; border-radius: 40px; overflow:hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.1);">
+           <img src="pictures/work/1a%20-%20Copy.png" alt="BS6 Technology" style="width:100%; height:100%;">
+        </div>
+      </div>
+
+      <div class="article-body reveal" style="max-width: 800px; margin: 80px auto; font-size: 20px; line-height: 1.6; color:#333;">
+        <p>The transition to BS6 standards in India has fundamentally changed how vehicles operate. Unlike previous generations, BS6 engines are tightly coupled with sensitive sensors that monitor everything from exhaust temperature to urea levels in real time.</p>
+        <br>
+        <p>Waiting for a light to appear on the dashboard is no longer a viable strategy for fleet owners. By the time a fault code is triggered, the vehicle's exhaust system may already be nearing immobilization, leading to costly downtime and emergency workshop repairs.</p>
+        <br>
+        <h2 style="font-size:32px; margin: 40px 0 20px;">The Predictive Advantage</h2>
+        <p>DiagnoX bridges the gap by analyzing the subtle shifts in ECU data long before the vehicle registers a fault. By monitoring backpressure and soot levels in the DPF (Diesel Particulate Filter) continuously, managers can schedule manual regenerations during off-peak hours, ensuring the truck stays on the road when it matters most.</p>
+      </div>
+    </div>
+  </article>
+
+
+    <!-- ══════════════════════════════════════
+     FOOTER COMPONENT
+══════════════════════════════════════ -->
+    <diagnox-footer></diagnox-footer>
+    <script src="footer-component.js"></script>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Navbar Scroll
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('.header-nav');
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  </script>
+</body>
+</html>
